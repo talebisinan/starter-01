@@ -1,0 +1,6 @@
+@import "tailwindcss";
+
+:root {
+  background-color: var(--color-slate-50);
+  color: var(--color-slate-900);
+}
