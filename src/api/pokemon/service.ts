@@ -19,7 +19,11 @@ class PokemonService {
     const url = `${this.baseUrl}?limit=${limit}&offset=${offset}`;
     const response = await fetch(url, { signal });
     if (!response.ok) {
-      throw new Error("Failed to fetch Pokémon list");
+      const error = new Error(
+        `Failed to fetch Pokémon list: ${response.status} ${response.statusText}`
+      );
+      console.error(error);
+      throw error;
     }
     const data = await response.json();
     return {

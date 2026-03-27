@@ -20,7 +20,10 @@ export const detailOptions = (name: string) =>
   });
 
 export const usePokemonListQuery = (params?: ListParams) =>
-  useQuery(listOptions(params));
+  useQuery({
+    queryKey: pokemonKeys.list([params]),
+    queryFn: ({ signal }) => pokemonService.getList(params, signal),
+  });
 
 export const usePokemonDetailQuery = (name: string) =>
   useQuery(detailOptions(name));
